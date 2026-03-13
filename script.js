@@ -6,13 +6,19 @@ const yesBtn = document.querySelector(".js-yes-btn");
 const noBtn = document.querySelector(".js-no-btn");
 
 // /change the postion of no button
-noBtn.addEventListener("mouseover", () => {
-  const newX = Math.floor(Math.random() * questionContainer.offsetWidth);
-  const newY = Math.floor(Math.random() * questionContainer.offsetWidth);
+function moveButton() {
+  const newX = Math.floor(Math.random() * (questionContainer.offsetWidth - 100));
+  const newY = Math.floor(Math.random() * (questionContainer.offsetHeight - 50));
 
   noBtn.style.left = `${newX}px`;
   noBtn.style.top = `${newY}px`;
-});
+}
+
+// Desktop
+noBtn.addEventListener("mouseover", moveButton);
+
+// Mobile
+noBtn.addEventListener("touchstart", moveButton);
 
 // yes button functionality
 
